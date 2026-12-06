@@ -1,0 +1,12 @@
+{
+  "name": "bachu-textile-exports",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Bachu Textile Exports animated client demonstration website",
+  "scripts": {
+    "start": "node server.cjs",
+    "check": "node validate-lookbook.cjs",
+    "check:live": "node validate-lookbook.cjs --url https://sandesh651.github.io/bachu-textile-exports/"
+  },
+  "engines": { "node": ">=22" }
+}
