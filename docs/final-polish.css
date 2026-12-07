@@ -1,0 +1,6 @@
+.collection-section{background:linear-gradient(115deg,#f7f3e9 0%,#f7f3e9 57%,#e3e9df 57%,#dce5d9 100%);position:relative}
+.fashion-section{background:linear-gradient(120deg,#ece9df 0%,#ece9df 65%,#e2e8dd 65%,#dce5d9 100%)}
+.beyond-section{background:linear-gradient(115deg,#dfe7da 0%,#dfe7da 60%,#f2ecdf 60%,#f2ecdf 100%)}
+.presentation-note{font-size:11px;line-height:1.5;color:#7c795f;margin:10px 0 0}
+.product-image img{background:#eae6db}.product-card{border-bottom:1px solid #80867120;padding-bottom:22px}
+@media(max-width:680px){.collection-section{background:linear-gradient(155deg,#f7f3e9 0%,#f7f3e9 45%,#e3e9df 45%,#dce5d9 100%)}.fashion-section{background:linear-gradient(155deg,#ece9df 0%,#ece9df 54%,#e2e8dd 54%)}.beyond-section{background:linear-gradient(155deg,#dfe7da 0%,#dfe7da 48%,#f2ecdf 48%)}.presentation-note{font-size:12px}}
