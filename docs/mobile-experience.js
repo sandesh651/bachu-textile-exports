@@ -15,5 +15,21 @@ for(const [selector,label] of [['#colourway-gallery','Model looks'],['#use-galle
  track.addEventListener('scroll',()=>{if(!scheduled){scheduled=true;requestAnimationFrame(update)}},{passive:true});
  new MutationObserver(()=>{track.scrollLeft=0;index=0;requestAnimationFrame(update)}).observe(track,{childList:true});
  new ResizeObserver(update).observe(track);mobile.addEventListener('change',update);update();
+ if(selector==='#colourway-gallery'){
+  let visible=false,touching=false,resumeAt=0;
+  status.setAttribute('aria-live','off');
+  const defer=()=>{resumeAt=Date.now()+8000};
+  new IntersectionObserver(entries=>{visible=entries[0].isIntersecting},{threshold:.35}).observe(track);
+  track.addEventListener('pointerdown',()=>{touching=true;defer()});
+  document.addEventListener('pointerup',()=>{touching=false});
+  document.addEventListener('pointercancel',()=>{touching=false});
+  controls.addEventListener('click',defer);track.addEventListener('keydown',defer);
+  setInterval(()=>{
+   const focused=document.activeElement;
+   const keyboardFocus=focused?.matches?.(':focus-visible')&&(track.contains(focused)||controls.contains(focused));
+   if(!mobile.matches||!visible||document.hidden||window.motionPaused||touching||keyboardFocus||Date.now()<resumeAt||document.querySelector('dialog[open]'))return;
+   if(cards().length>1)move(index===cards().length-1?-index:1);
+  },4500);
+ }
 }
 })();
