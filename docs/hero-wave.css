@@ -1,0 +1,2 @@
+.collection-hero canvas.hero-wave{animation:none!important;pointer-events:none;display:block;opacity:1;will-change:auto}
+.collection-hero.hero-wave-ready>img.hero-image{opacity:0!important;animation:none!important}
